@@ -143,6 +143,9 @@ public class CodecRLE {
         // il ciclo legge la stringa a blocchi di 8 bit
         for (int i = 0; i + 8 <= sbInput.length(); i += 8) {
             String blocco = sbInput.substring(i, i + 8);
+
+            //System.out.println("Blocco: [" + blocco + "]");
+
             char carattere = (char) Integer.parseInt(blocco, 2);
             sbOutput.append(carattere);
         }
