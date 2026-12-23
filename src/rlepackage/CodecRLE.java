@@ -1,6 +1,6 @@
-package rlepackage;// la libreria jol facilita il calcolo dell'occupazione in memoria degli oggetti in java
+package rlepackage;
 
-import org.openjdk.jol.info.GraphLayout;
+import org.openjdk.jol.info.GraphLayout;  // la libreria jol facilita il calcolo dell'occupazione in memoria degli oggetti in java
 
 public class CodecRLE {
 
@@ -49,8 +49,8 @@ public class CodecRLE {
             int conta = 1;
             for (int i = 0; i < v.length; i++) {
                 if (i < v.length - 1 && v[i] == v[i + 1]) {
-                    if (conta == 9) {
-                        sb.append(90);
+                    if (conta > 9) {
+                        sb.append('!' + conta);
                         conta = 1;
                     } else {
                         conta++;
@@ -80,7 +80,6 @@ public class CodecRLE {
             for (int i = 0; i < sbInput.length(); i++) {
                 if (sbInput.length() % 2 == 0) {
                     for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
-                        //sbInput.setCharAt(sbInput.charAt(j), '0');
                         sbOutput.append('0');
                     }
                 } else {

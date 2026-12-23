@@ -1,4 +1,6 @@
-package rlepackage;// algoritmo di encoding (compressione di una stringa)
+// algoritmo di rle (compressione e decompressione di una stringa)
+
+package rlepackage;
 
 import java.util.Scanner;
 
