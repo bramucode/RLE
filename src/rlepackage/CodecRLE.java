@@ -70,8 +70,6 @@ public class CodecRLE {
         StringBuilder sbInput = new StringBuilder();
         sbInput.append(str);
 
-        StringBuilder sbOutput = new StringBuilder();
-
         if (sbInput.charAt(0) == '0') {
             sbInput.deleteCharAt(0);  // elimino la prima cifra ('0' o '1')
             sbInput.deleteCharAt(0);  // elimino il carattere ':'
@@ -80,21 +78,27 @@ public class CodecRLE {
                 if (sbInput.length() % 2 == 0) {
                     if (sbInput.charAt(i) != '!') {
                         for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
-                            sbOutput.append('0');
+                            sbInput.setCharAt(j, '0');
                         }
                     } else {
                         for (int j = 0; j < 10; j++) {
-                            sbOutput.append('0' + Character.getNumericValue(sbInput.charAt(i + 1)));
+                            sbInput.setCharAt(j, '0');
+                            for (int k = 0; k < Character.getNumericValue(sbInput.charAt(i + 1)); k++) {
+                                sbInput.setCharAt(k, '0');
+                            }
                         }
                     }
                 } else {
                     if (sbInput.charAt(i) != '!') {
                         for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
-                            sbOutput.append('1');
+                            sbInput.setCharAt(j, '1');
                         }
                     } else {
                         for (int j = 0; j < 10; j++) {
-                            sbOutput.append('1' + Character.getNumericValue(sbInput.charAt(i + 1)));
+                            sbInput.setCharAt(j, '1');
+                            for (int k = 0; k < Character.getNumericValue(sbInput.charAt(i + 1)); k++) {
+                                sbInput.setCharAt(k, '1');
+                            }
                         }
                     }
                 }
@@ -107,26 +111,34 @@ public class CodecRLE {
                 if (sbInput.length() % 2 != 0) {
                     if (sbInput.charAt(i) != '!') {
                         for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
-                            sbOutput.append('1');
+                            sbInput.setCharAt(j, '1');
                         }
                     } else {
                         for (int j = 0; j < 10; j++) {
-                            sbOutput.append('1' + Character.getNumericValue(sbInput.charAt(i + 1)));
+                            sbInput.setCharAt(j, '1');
+                            for (int k = 0; k < Character.getNumericValue(sbInput.charAt(i + 1)); k++) {
+                                sbInput.setCharAt(k, '1');
+                            }
                         }
                     }
                 } else {
                     if (sbInput.charAt(i) != '!') {
                         for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
-                            sbOutput.append('0');
+                            sbInput.setCharAt(j, '0');
                         }
                     } else {
                         for (int j = 0; j < 10; j++) {
-                            sbOutput.append('0' + Character.getNumericValue(sbInput.charAt(i + 1)));
+                            sbInput.setCharAt(j, '0');
+                            for (int k = 0; k < Character.getNumericValue(sbInput.charAt(i + 1)); k++) {
+                                sbInput.setCharAt(k, '0');
+                            }
                         }
                     }
                 }
             }
         }
+
+        StringBuilder sbOutput = new StringBuilder();
 
         // il ciclo legge la stringa a blocchi di 8 bit
         for (int i = 0; i < sbOutput.length(); i += 8) {
