@@ -82,12 +82,10 @@ public class CodecRLE {
                     for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
                         //sbInput.setCharAt(sbInput.charAt(j), '0');
                         sbOutput.append('0');
-                        sbInput.deleteCharAt(j);
                     }
                 } else {
                     for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
                         sbOutput.append('1');
-                        sbInput.deleteCharAt(j);
                     }
                 }
             }
@@ -99,12 +97,10 @@ public class CodecRLE {
                 if (sbInput.length() % 2 != 0) {
                     for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
                         sbOutput.append('1');
-                        sbInput.deleteCharAt(j);
                     }
                 } else {
                     for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
                         sbOutput.append('0');
-                        sbInput.deleteCharAt(j);
                     }
                 }
             }

@@ -6,7 +6,7 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Inserisci del testo che verrà compresso:");
+        System.out.print("Inserisci del testo che verrà compresso: ");
         String stringa = scanner.nextLine();
         System.out.println();
 
