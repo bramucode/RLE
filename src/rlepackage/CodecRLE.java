@@ -66,7 +66,6 @@ public class CodecRLE {
     }
 
     // metodo di decompressione
-    /* AGGIUNGERE CASO 9 */
     public static String metodoDecoding(String str) {
         StringBuilder sbInput = new StringBuilder();
         sbInput.append(str);
@@ -79,12 +78,24 @@ public class CodecRLE {
 
             for (int i = 0; i < sbInput.length(); i++) {
                 if (sbInput.length() % 2 == 0) {
-                    for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
-                        sbOutput.append('0');
+                    if (sbInput.charAt(i) != '!') {
+                        for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
+                            sbOutput.append('0');
+                        }
+                    } else {
+                        for (int j = 0; j < 10; j++) {
+                            sbOutput.append('0' + Character.getNumericValue(sbInput.charAt(i + 1)));
+                        }
                     }
                 } else {
-                    for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
-                        sbOutput.append('1');
+                    if (sbInput.charAt(i) != '!') {
+                        for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
+                            sbOutput.append('1');
+                        }
+                    } else {
+                        for (int j = 0; j < 10; j++) {
+                            sbOutput.append('1' + Character.getNumericValue(sbInput.charAt(i + 1)));
+                        }
                     }
                 }
             }
@@ -94,12 +105,24 @@ public class CodecRLE {
 
             for (int i = 0; i < sbInput.length(); i++) {
                 if (sbInput.length() % 2 != 0) {
-                    for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
-                        sbOutput.append('1');
+                    if (sbInput.charAt(i) != '!') {
+                        for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
+                            sbOutput.append('1');
+                        }
+                    } else {
+                        for (int j = 0; j < 10; j++) {
+                            sbOutput.append('1' + Character.getNumericValue(sbInput.charAt(i + 1)));
+                        }
                     }
                 } else {
-                    for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
-                        sbOutput.append('0');
+                    if (sbInput.charAt(i) != '!') {
+                        for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
+                            sbOutput.append('0');
+                        }
+                    } else {
+                        for (int j = 0; j < 10; j++) {
+                            sbOutput.append('0' + Character.getNumericValue(sbInput.charAt(i + 1)));
+                        }
                     }
                 }
             }
