@@ -1,4 +1,4 @@
-// la libreria jol facilita il calcolo dell'occupazione in memoria degli oggetti in java
+package rlepackage;// la libreria jol facilita il calcolo dell'occupazione in memoria degli oggetti in java
 
 import org.openjdk.jol.info.GraphLayout;
 
