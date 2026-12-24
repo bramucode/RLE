@@ -1,155 +1,76 @@
 package rlepackage;
 
-import org.openjdk.jol.info.GraphLayout;  // la libreria jol facilita il calcolo dell'occupazione in memoria degli oggetti in java
+import java.util.ArrayList;
+import java.nio.charset.StandardCharsets;
 
 public class CodecRLE {
-
-    // questo metodo aggiunge zeri a sinistra per raggiungere 8 bit
-    public static String aggiungiZeri(String str) {
-        StringBuilder sb = new StringBuilder();
-        int contaZeri = 8 - str.length();
-
-        for (int i = 0; i < contaZeri; i++) {
-            sb.append('0');
-        }
-        sb.append(str);
-
-        return sb.toString();
+    // metodo che converte la stringa in un array di byte (il byte corrisponde al codice ascii del char)
+    public static byte[] convertiBytes(String s) {
+        return s.getBytes(StandardCharsets.UTF_8);
     }
 
-    // conversione della stringa in codice binario per rendere l'algoritmo rle maggiormente efficace
-    public static String calcoloBinario(String str) {
-        StringBuilder binario = new StringBuilder();
-
-        for (char c : str.toCharArray()) {
-            // converte il singolo carattere
-            String binSingolo = Integer.toBinaryString(c);
-            // aggiunge gli zeri al singolo carattere
-            binario.append(aggiungiZeri(binSingolo));
-        }
-
-        return binario.toString();
+    // calcolo dell'occupazione nella ram
+    public static long calcoloMemoria(byte[] b) {
+        // un elemento equivale a 1 byte, quindi .length indica la dimensione complessiva del testo
+        return b.length;
     }
 
-    // calcolo dell'occupazione della stringa nella ram
-    public static long calcoloMemoria(String b) {
-        return GraphLayout.parseInstance(b).totalSize();
-    }
+    // metodo di compressione
+    public static byte[] metodoEncoding(byte[] b) {
+        ArrayList<Byte> al = new ArrayList<>();
 
-    // metodo di encoding
-    public static String metodoEncoding(String str) {
-        if (str.isEmpty()) {
-            return "";
+        if (b.length == 0) {
+            // se l'utente non ha inserito nulla, lancio l'errore
+            throw new IllegalArgumentException("Errore: testo non esistente.");
         } else {
-            char[] v = str.toCharArray();
-            StringBuilder sb = new StringBuilder();
-            sb.append(v[0]);
-            sb.append(':');
-
             int conta = 1;
-            for (int i = 0; i < v.length; i++) {
-                if (i < v.length - 1 && v[i] == v[i + 1]) {
-                    if (conta > 9) {
-                        sb.append('!' + conta);
+
+            for (int i = 0; i < b.length; i++) {
+                if (i < b.length - 1 && b[i] == b[i + 1]) {
+                    conta++;
+                } else {
+                    if (conta <= 127) {
+                        al.add((byte) conta);
+                        al.add(b[i]);
                         conta = 1;
                     } else {
-                        conta++;
+                        throw new IllegalArgumentException("Errore: codice ASCII fuori dai limiti.");
                     }
-                } else {
-                    sb.append(conta);
-                    conta = 1;
                 }
             }
 
-            return sb.toString();
+            // conversione dell'arraylist in un array di byte
+            byte[] compresso = new byte[al.size()];
+            for (int i = 0; i < al.size(); i++) {
+                compresso[i] = al.get(i);
+            }
+
+            return compresso;
         }
     }
 
     // metodo di decompressione
-    public static String metodoDecoding(String str) {
-        StringBuilder sbInput = new StringBuilder();
-        sbInput.append(str);
-
-        if (sbInput.charAt(0) == '0') {
-            sbInput.deleteCharAt(0);  // elimino la prima cifra ('0' o '1')
-            sbInput.deleteCharAt(0);  // elimino il carattere ':'
-
-            for (int i = 0; i < sbInput.length(); i++) {
-                if (sbInput.length() % 2 == 0) {
-                    if (sbInput.charAt(i) != '!') {
-                        for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
-                            sbInput.setCharAt(j, '0');
-                        }
-                    } else {
-                        for (int j = 0; j < 10; j++) {
-                            sbInput.setCharAt(j, '0');
-                            for (int k = 0; k < Character.getNumericValue(sbInput.charAt(i + 1)); k++) {
-                                sbInput.setCharAt(k, '0');
-                            }
-                        }
-                    }
-                } else {
-                    if (sbInput.charAt(i) != '!') {
-                        for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
-                            sbInput.setCharAt(j, '1');
-                        }
-                    } else {
-                        for (int j = 0; j < 10; j++) {
-                            sbInput.setCharAt(j, '1');
-                            for (int k = 0; k < Character.getNumericValue(sbInput.charAt(i + 1)); k++) {
-                                sbInput.setCharAt(k, '1');
-                            }
-                        }
-                    }
-                }
-            }
+    public static String metodoDecoding(byte[] b) {
+        if (b.length == 0) {
+            throw new IllegalArgumentException("Errore: testo non esistente.");
         } else {
-            sbInput.deleteCharAt(0);
-            sbInput.deleteCharAt(0);
+            ArrayList<Byte> bytesRicostruiti = new ArrayList<>();
 
-            for (int i = 0; i < sbInput.length(); i++) {
-                if (sbInput.length() % 2 != 0) {
-                    if (sbInput.charAt(i) != '!') {
-                        for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
-                            sbInput.setCharAt(j, '1');
-                        }
-                    } else {
-                        for (int j = 0; j < 10; j++) {
-                            sbInput.setCharAt(j, '1');
-                            for (int k = 0; k < Character.getNumericValue(sbInput.charAt(i + 1)); k++) {
-                                sbInput.setCharAt(k, '1');
-                            }
-                        }
-                    }
-                } else {
-                    if (sbInput.charAt(i) != '!') {
-                        for (int j = 0; j < Character.getNumericValue(sbInput.charAt(i)); j++) {
-                            sbInput.setCharAt(j, '0');
-                        }
-                    } else {
-                        for (int j = 0; j < 10; j++) {
-                            sbInput.setCharAt(j, '0');
-                            for (int k = 0; k < Character.getNumericValue(sbInput.charAt(i + 1)); k++) {
-                                sbInput.setCharAt(k, '0');
-                            }
-                        }
+            for (int i = 0; i < b.length; i++) {
+                if (i % 2 == 0) {
+                    for (int j = 0; j < b[i]; j++) {
+                        bytesRicostruiti.add(b[i + 1]);
                     }
                 }
             }
+
+            byte[] arrayStr = new byte[bytesRicostruiti.size()];
+
+            for (int i = 0; i < bytesRicostruiti.size(); i++) {
+                arrayStr[i] = bytesRicostruiti.get(i);
+            }
+
+            return new String(arrayStr, StandardCharsets.UTF_8);
         }
-
-        StringBuilder sbOutput = new StringBuilder();
-
-        // il ciclo legge la stringa a blocchi di 8 bit
-        for (int i = 0; i + 8 <= sbInput.length(); i += 8) {
-            String blocco = sbInput.substring(i, i + 8);
-
-            //System.out.println("Blocco: [" + blocco + "]");
-
-            char carattere = (char) Integer.parseInt(blocco, 2);
-            sbOutput.append(carattere);
-        }
-
-        return sbOutput.toString();
     }
 }

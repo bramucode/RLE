@@ -3,6 +3,7 @@
 package rlepackage;
 
 import java.util.Scanner;
+import java.util.Arrays;  // per visualizzare il contenuto dell'array
 
 public class Main {
     public static void main(String[] args) {
@@ -12,23 +13,25 @@ public class Main {
         String stringa = scanner.nextLine();
         System.out.println();
 
-        String codiceBinario = CodecRLE.calcoloBinario(stringa);
-        System.out.println("\nIl testo che hai inserito occupa " + CodecRLE.calcoloMemoria(codiceBinario) + " bytes nella RAM.");
-        System.out.println("Il codice binario corrispondente al testo inserito è: " + codiceBinario);
+        byte[] bytes = CodecRLE.convertiBytes(stringa);
 
-        String binarioCompresso = CodecRLE.metodoEncoding(codiceBinario);
-        System.out.println("Testo compresso: " + binarioCompresso);
-        System.out.println("Il testo compresso ora occupa " + CodecRLE.calcoloMemoria(binarioCompresso) + " bytes nella RAM.");
+        System.out.println("Il testo che hai inserito occupa " + CodecRLE.calcoloMemoria(bytes) + " bytes nella RAM.");
+
+        byte[] bytesCompresso = CodecRLE.metodoEncoding(bytes);
+        System.out.println("Testo compresso: " + Arrays.toString(bytesCompresso).replace("[", "").replace("]", "").replace(", ", ""));
+
+        System.out.println("Il testo compresso ora occupa " + CodecRLE.calcoloMemoria(bytesCompresso) + " bytes nella RAM.");
 
         System.out.print("\nVuoi decomprimere il tuo testo? (s|n): ");
         String risposta = scanner.nextLine();
 
         if (!risposta.equals("s")) {
-            System.out.print("Uscita dal programma...");
-            return;
+            System.out.print("\nUscita dal programma...");
+            return;  // termina il programma
         }
 
-        System.out.print("Il testo decompresso è: " + CodecRLE.metodoDecoding(binarioCompresso));
+        System.out.print("Il testo decompresso è: " + CodecRLE.metodoDecoding(bytesCompresso) + "\n");
+
         System.out.print("\nUscita dal programma...");
 
         scanner.close();
